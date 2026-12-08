@@ -1,242 +1,334 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Third-Millennium OS</title>
-<meta name="description" content="Third-Millennium OS: a 32-bit x86 operating system written from scratch in C and Assembly, with a glass desktop, a multiprocessor kernel, a C compiler that runs on it, neural networks for apps and a local AI assistant.">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thornmind — Intelligenze artificiali e dataset aperti</title>
+  <meta name="description" content="Thornmind progetta intelligenze artificiali e raccoglie dataset di qualità per addestrarle, in modo trasparente e responsabile.">
+  <link rel="icon" type="image/svg+xml" href="logo-thornmind.svg">
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://thornmind.it/">
+  <meta name="theme-color" content="#2E86AB">
+  <link rel="apple-touch-icon" href="logo-thornmind.png">
+
+  <!-- Anteprima quando il link viene condiviso (WhatsApp, LinkedIn, Facebook, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thornmind">
+  <meta property="og:title" content="Thornmind — Intelligenze artificiali e dataset aperti">
+  <meta property="og:description" content="Thornmind progetta intelligenze artificiali e raccoglie dataset di qualità per addestrarle, in modo trasparente e responsabile.">
+  <meta property="og:url" content="https://thornmind.it/">
+  <meta property="og:image" content="https://thornmind.it/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thornmind">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Dati strutturati: spiegano a Google chi è Thornmind -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thornmind.it/#organization",
+      "name": "Thornmind",
+      "url": "https://thornmind.it/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://thornmind.it/logo-thornmind.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "info@thornmind.it",
+      "description": "Progetto di ricerca senza finalità commerciali che sviluppa intelligenze artificiali e raccoglie dataset per addestrarle."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thornmind.it/#website",
+      "name": "Thornmind",
+      "url": "https://thornmind.it/",
+      "inLanguage": "it",
+      "publisher": {
+        "@id": "https://thornmind.it/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="alternate" hreflang="it" href="https://thornmind.it/">
+  <link rel="alternate" hreflang="en" href="https://thornmind.it/en/">
+  <link rel="alternate" hreflang="x-default" href="https://thornmind.it/en/">
+  <script>
+    // Lingua: italiano per chi ha il browser in italiano, inglese per tutti gli altri.
+    // Una scelta fatta a mano con il selettore IT/EN ha sempre la precedenza.
+    (function () {
+      var p; try { p = localStorage.getItem('tm-lang'); } catch (e) {}
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      // I motori di ricerca non vengono reindirizzati: devono poter leggere entrambe le lingue.
+      if (/bot|crawl|spider|slurp|google-|mediapartners|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+      if (p === 'en' || (!p && !/^it(-|$)/i.test(l))) location.replace('en/index.html' + location.hash);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=20261110">
 </head>
 <body>
+  <!-- Logo Thornmind (da logo-thornmind.svg, senza sfondo) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tm-logo" viewBox="0 0 240 240">
+      <g transform="translate(-43.5,40)">
+        <circle cx="190" cy="80" r="34" fill="#4FA6C9"/>
+        <g fill="none" stroke-linecap="round" stroke-width="6">
+          <line x1="148" y1="31.459" x2="148" y2="128.541" stroke="#2E86AB" stroke-width="4"/>
+          <line x1="122.043" y1="50" x2="122.043" y2="110" stroke="#2E86AB"/>
+          <line x1="106" y1="61.459" x2="106" y2="98.541" stroke="#59AECE"/>
+        </g>
+      </g>
+    </symbol>
+  </svg>
 
-<!-- The top bar, as the system's -->
-<nav class="menubar">
-  <span class="brand"><img src="img/logo_crop.svg" alt="">III-Millennium OS</span>
-  <a href="#about">About</a>
-  <a href="#robots" class="wide">Robots</a>
-  <a href="#kernel">Kernel</a>
-  <a href="#desktop">Desktop</a>
-  <a href="#sdk" class="wide">SDK &amp; AI</a>
-  <a href="#apps">Apps</a>
-  <a href="#gallery">Screenshots</a>
-  <a href="#start">Get started</a>
-  <a href="#author" class="wide">Author</a>
-</nav>
-
-<!-- ============================================================ HERO -->
-<section class="window hero" id="top">
-  <div class="titlebar"><h2>Third-Millennium OS</h2></div>
-  <div class="content">
-    <img class="logo" src="img/logo_crop.svg" alt="The Third-Millennium OS logo">
-    <div>
-      <h1>Third-Millennium OS</h1>
-      <div class="tagline">A 32-bit operating system for x86, written from scratch in C and Assembly.</div>
-      <div class="display"><small>Version</small>0.1 Alpha</div>
-      <div class="rainbow"></div>
-      <a class="osbtn download" href="https://github.com/511break-AS/III-Millennium-OS/releases/tag/v0.1_build_142">Download the ISO</a>
-      <a class="osbtn source" href="https://github.com/511break-AS/III-Millennium-OS">Source code</a>
-      <a class="osbtn youtube" href="https://www.youtube.com/@511break">YouTube</a>
+  <!-- ===== Header ===== -->
+  <header class="site">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="Thornmind, torna all'inizio">
+        <svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><use href="#tm-logo"/></svg>
+        Thornmind
+      </a>
+      <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="menu">
+        <a href="#missione">Missione</a>
+        <a href="#lavoro">Cosa facciamo</a>
+        <a href="#metodo">Metodo</a>
+        <a href="#principi">Principi</a>
+        <div class="lang" role="group" aria-label="Lingua">
+          <a href="index.html" aria-current="page" lang="it" data-lang="it">IT</a>
+          <a href="en/index.html" lang="en" hreflang="en" data-lang="en">EN</a>
+        </div>
+        <a href="#partecipa" class="btn btn-primary">Partecipa</a>
+      </nav>
     </div>
-    <a class="shot" href="#view-desktop"><img src="img/shots/desktop_small.jpg" alt="The desktop: a photograph of a headland at sunset and the dock on its marble shelf" width="640" height="480"></a>
-  </div>
-</section>
+  </header>
 
-<!-- ============================================================ ABOUT -->
-<section class="window" id="about">
-  <div class="titlebar"><h2>About</h2></div>
-  <div class="content">
-    <p><b>Third-Millennium OS</b> was born as a technical exploration of how classic operating systems work (preemptive multitasking, demand paging, an ext2 file system, loadable drivers) and grew into a complete system: a multiprocessor kernel, a Unix-like terminal, a glass-and-Aqua desktop inspired by the early 2000s, its own TCP/IP stack, a C compiler that runs on the system itself, a neural-network library, and a local AI assistant that apps can reach only with the user's explicit, physical permission.</p>
-    <p>It boots in QEMU and UTM and on real PCs from a USB stick, and it can install itself on a hard disk. Everything above the bootloader is its own: kernel, drivers, file system, graphics, and the C library and SDK, <code>antem_libc</code>, for apps in the system's own <code>.edxi</code> format. The only third-party pieces are GRUB, to boot, and a fork of the Tiny C Compiler.</p>
-  </div>
-</section>
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow reveal">Intelligenza artificiale · Dataset aperti</span>
+          <h1 class="reveal d1">Dati migliori.<br><span class="grad">Menti migliori.</span></h1>
+          <p class="lead reveal d2">
+            Thornmind progetta intelligenze artificiali e costruisce i dataset per addestrarle:
+            raccolti con cura, documentati con trasparenza e pensati per durare.
+          </p>
+          <div class="hero-actions reveal d3">
+            <a href="#partecipa" class="btn btn-primary">
+              Contribuisci al progetto
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#lavoro" class="btn btn-ghost">Scopri di più</a>
+          </div>
+          <div class="hero-meta reveal d3">
+            <div><b>Modelli</b>progettati e addestrati</div>
+            <div><b>Dataset</b>raccolti e verificati</div>
+            <div><b>Ricerca</b>condivisa e aperta</div>
+          </div>
+        </div>
 
-<!-- ============================================================ ROBOTS -->
-<section class="window" id="robots">
-  <div class="titlebar"><h2>The Robots</h2></div>
-  <div class="content with-icon">
-    <img src="img/icons/robots.svg" alt="The robots' aluminium box">
-    <div>
-      <h3 style="margin-top:0">AI access as a physical permission</h3>
-      <p>The system talks to a large language model running on your own computer, through <a href="https://ollama.com">Ollama</a>. <b>No app can reach it on its own.</b> The little robots live in an aluminium box on the dock: to let an app use the AI, you drag a robot onto the tray the app offers. From then on, and only for that app, it can ask questions. Take the robot away and the permission is gone, even in the middle of an answer.</p>
-      <ul>
-        <li>The permission is checked by the <b>kernel</b>, not by the app: a buggy or malicious program cannot get around it.</li>
-        <li>Each robot sits on <b>one app at a time</b>; you can add more robots from the box, one for every app you trust.</li>
-        <li>Answers are <b>streamed</b> word by word as the model writes them, without blocking the interface.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ KERNEL -->
-<section class="window" id="kernel">
-  <div class="titlebar"><h2>The Kernel</h2></div>
-  <div class="content">
-    <ul>
-      <li><b>Multiprocessor.</b> Every processor in the ACPI tables is started and runs apps, under one big kernel lock handed fairly to whoever waits for it; APIC timers, IPIs for TLB shootdowns and wake-ups.</li>
-      <li><b>Memory.</b> Paging with demand paging, a private space of up to 2 GB per app, all the RAM up to 4 GB, a growing kernel heap and a DMA heap; the FPU state is saved at every switch.</li>
-      <li><b>No fixed limits.</b> Processes, windows, pipes, open files and descriptors live in tables that grow as needed.</li>
-      <li><b>Unix-like processes.</b> spawn, waitpid, pipes, redirection, signals with handlers, sessions and process groups with job control (Ctrl+C, Ctrl+Z, <code>fg</code>, <code>bg</code>).</li>
-      <li><b>Storage.</b> IDE and AHCI/SATA disks, MBR partitions, a RAM disk to run from a USB stick, and an installer that partitions a hard disk, puts GRUB on it and copies the running system.</li>
-      <li><b>ext2, written from scratch.</b> 1 to 4 KB blocks, directories of any length, files up to the triple indirect block, hard links, symbolic links, real renames, formatting; <code>e2fsck</code> finds it clean.</li>
-      <li><b>Hardware.</b> ACPI power-off, SMBIOS machine detection, PS/2 keyboard with English and Italian layouts, PS/2 mouse, and loadable drivers: AC'97 audio, RTL8139 network, QEMU/Bochs and Intel GMA video (switched to the panel's native resolution).</li>
-      <li><b>A network stack from scratch.</b> Ethernet, ARP, IPv4, ICMP, a TCP client with retransmission and an HTTP client.</li>
-      <li><b>Robust boot.</b> Every kernel message also goes to the serial port, and a panic screen tells where a fault happened.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============================================================ DESKTOP -->
-<section class="window" id="desktop">
-  <div class="titlebar"><h2>The Desktop</h2></div>
-  <div class="content">
-    <p>The desktop is an app itself: it composes the windows the other apps draw into shared surfaces, and redraws only what changed, so the cursor stays smooth.</p>
-    <div class="two">
-      <div>
-        <ul>
-          <li><b>Windows</b> that move, resize, maximize and minimize with a <b>genie</b> effect into the dock; glass buttons, soft shadows, themes.</li>
-          <li>A <b>dock</b> on a frosted <b>marble shelf</b>: pinned and reordered apps, a badge and live <b>previews</b> when an app has several windows, a glass clock and the robots' box.</li>
-          <li>The <b>Main menu</b>: Applications and System, glossy icons with names on paper slips, live search, and <b>pages that slide</b>.</li>
-          <li><b>Wallpapers</b>, JPEG or SVG, and a graphics engine with its own font (all of Latin-9), an <b>SVG renderer</b> and a <b>JPEG decoder</b>.</li>
-        </ul>
+        <div class="mark-stage reveal d2" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="orbit"><i></i></div>
+          <div class="orbit o2"><i></i></div>
+          <!-- Geometria del logo Thornmind, animata -->
+          <svg class="mark" viewBox="93.5 50 140 140">
+            <circle class="sun" cx="190" cy="120" r="34" fill="#4FA6C9"/>
+            <g fill="none" stroke-linecap="round">
+              <line class="bar b1" x1="148" y1="71.459" x2="148" y2="168.541" stroke="#2E86AB" stroke-width="4"/>
+              <line class="bar b2" x1="122.043" y1="90" x2="122.043" y2="150" stroke="#2E86AB" stroke-width="6"/>
+              <line class="bar b3" x1="106" y1="101.459" x2="106" y2="138.541" stroke="#59AECE" stroke-width="6"/>
+            </g>
+          </svg>
+        </div>
       </div>
-      <div>
-        <a class="shot" href="#view-menu"><img src="img/shots/menu_small.jpg" alt="The Main menu with its glossy tiles" loading="lazy"></a>
-        <div class="caption">The Main menu.</div>
-        <a class="shot" href="#view-previews"><img src="img/shots/previews_small.jpg" alt="Two Images windows and their previews on the dock" loading="lazy"></a>
-        <div class="caption">An app's windows, previewed on the dock.</div>
+    </section>
+
+    <!-- ===== Missione ===== -->
+    <section id="missione">
+      <div class="wrap about-grid">
+        <div>
+          <span class="eyebrow reveal">Missione</span>
+          <h2 class="reveal d1">Un'intelligenza vale quanto i dati da cui impara.</h2>
+          <p class="lead reveal d2">
+            Ogni modello porta con sé le scelte fatte sui suoi dati. Per questo Thornmind
+            unisce due anime in un unico progetto: lo sviluppo di intelligenze artificiali e la
+            raccolta dei dataset necessari ad addestrarle. È un progetto di ricerca,
+            senza finalità commerciali.
+          </p>
+          <p class="lead reveal d3">
+            Lavoriamo perché ogni dato abbia un'origine chiara, un consenso esplicito e uno scopo
+            preciso, così che i modelli che ne nascono siano affidabili, verificabili e utili.
+          </p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal d1">
+            <span class="num">01</span>
+            <div><h3>Raccogliere</h3><p>Dataset costruiti con metodo, dalla fonte alla documentazione.</p></div>
+          </div>
+          <div class="pillar reveal d2">
+            <span class="num">02</span>
+            <div><h3>Addestrare</h3><p>Modelli sviluppati a scopo di ricerca, misurati con criteri chiari.</p></div>
+          </div>
+          <div class="pillar reveal d3">
+            <span class="num">03</span>
+            <div><h3>Condividere</h3><p>Risultati, strumenti e conoscenza restituiti alla comunità.</p></div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- ===== Cosa facciamo ===== -->
+    <section id="lavoro">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">Cosa facciamo</span>
+          <h2 class="reveal d1">Dalla raccolta del dato al modello addestrato.</h2>
+          <p class="lead reveal d2">Tre aree di lavoro che si alimentano a vicenda.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal d1">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </div>
+            <h3>Dataset</h3>
+            <p>Raccogliamo, puliamo e annotiamo dati testuali, visivi e audio, con schede descrittive che ne spiegano origine, limiti e usi previsti.</p>
+            <ul><li>Raccolta e selezione</li><li>Annotazione e validazione</li><li>Documentazione completa</li></ul>
+          </article>
+          <article class="card reveal d2">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.8 10.2 11M7 17.2l3.2-4.2M13.8 11 17 6.8M13.8 13l3.2 4.2"/></svg>
+            </div>
+            <h3>Modelli</h3>
+            <p>Progettiamo e addestriamo intelligenze artificiali a scopo di ricerca, senza finalità commerciali, valutandole in modo rigoroso e documentando ogni risultato.</p>
+            <ul><li>Progettazione dell'architettura</li><li>Addestramento e fine-tuning</li><li>Valutazione e benchmark</li></ul>
+          </article>
+          <article class="card reveal d3">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M21 3l-7.5 7.5"/></svg>
+            </div>
+            <h3>Ricerca aperta</h3>
+            <p>Pubblichiamo metodi, strumenti e risultati, e collaboriamo senza fini di lucro con chi vuole contribuire con dati, competenze o idee.</p>
+            <ul><li>Strumenti condivisi</li><li>Collaborazioni</li><li>Pubblicazioni</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Metodo ===== -->
+    <section id="metodo">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">Metodo</span>
+          <h2 class="reveal d1">Un flusso chiaro, dal dato grezzo all'intelligenza.</h2>
+        </div>
+        <div class="pipeline">
+          <span class="flow" aria-hidden="true"></span>
+          <div class="step reveal d1">
+            <div class="dot">01</div>
+            <h3>Raccolta</h3>
+            <p>Individuiamo le fonti e acquisiamo i dati con consenso e licenze verificate.</p>
+          </div>
+          <div class="step reveal d1">
+            <div class="dot">02</div>
+            <h3>Selezione</h3>
+            <p>Filtriamo, anonimizziamo e normalizziamo per ridurre rumore e bias.</p>
+          </div>
+          <div class="step reveal d2">
+            <div class="dot">03</div>
+            <h3>Annotazione</h3>
+            <p>Etichettiamo i dati con revisione incrociata e controlli di qualità.</p>
+          </div>
+          <div class="step reveal d3">
+            <div class="dot">04</div>
+            <h3>Addestramento</h3>
+            <p>Addestriamo, valutiamo e iteriamo, documentando ogni passaggio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Principi ===== -->
+    <section id="principi" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="band reveal">
+          <span class="eyebrow">Principi</span>
+          <h2>Costruire IA di cui potersi fidare.</h2>
+          <p class="lead">Le regole che guidano ogni dataset e ogni modello di Thornmind.</p>
+          <div class="principles">
+            <div class="principle"><span class="k">Privacy</span><h3>Dati rispettati</h3><p>Consenso esplicito, anonimizzazione e conformità al GDPR.</p></div>
+            <div class="principle"><span class="k">Trasparenza</span><h3>Origine tracciabile</h3><p>Ogni dataset ha una scheda che ne racconta storia e limiti.</p></div>
+            <div class="principle"><span class="k">Qualità</span><h3>Meno, ma meglio</h3><p>Preferiamo dati verificati a volumi enormi e opachi.</p></div>
+            <div class="principle"><span class="k">Apertura</span><h3>Conoscenza condivisa</h3><p>Ciò che impariamo torna alla comunità.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Partecipa ===== -->
+    <section id="partecipa" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow reveal">Partecipa</span>
+          <h2 class="reveal d1">Costruiamo insieme la prossima generazione di dati.</h2>
+        </div>
+        <div class="join-grid">
+          <div class="join accent reveal d1">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            </div>
+            <h3>Contribuisci con i tuoi dati</h3>
+            <p>Hai dati, archivi o raccolte di testi che possono aiutare a costruire modelli migliori? Valutiamo insieme come renderli un dataset utile, sicuro e documentato.</p>
+            <a href="#contatti" class="btn btn-primary">Proponi un dataset</a>
+          </div>
+          <div class="join reveal d2">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.9 3 2.9 3 5.6"/></svg>
+            </div>
+            <h3>Unisciti al team</h3>
+            <p>Ricercatori, ingegneri, annotatori o semplici appassionati: c'è spazio per chi vuole dare forma a un'IA più responsabile. Ogni collaborazione è senza fini di lucro.</p>
+            <a href="#contatti" class="btn btn-ghost">Collabora con noi</a>
+          </div>
+        </div>
+
+        <div class="contact reveal" id="contatti">
+          <span class="eyebrow">Contatti</span>
+          <h2>Parliamone.</h2>
+          <p class="lead">Scrivici per proposte, collaborazioni o semplicemente per saperne di più.</p>
+          <a class="mail" href="mailto:info@thornmind.it">info@thornmind.it</a>
+          <p class="privacy-note">Come trattiamo i dati di chi ci scrive: <a href="privacy.html">informativa privacy</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="brand"><svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><use href="#tm-logo"/></svg> Thornmind</a>
+      <nav>
+        <a href="#missione">Missione</a>
+        <a href="#lavoro">Cosa facciamo</a>
+        <a href="#principi">Principi</a>
+        <a href="#contatti">Contatti</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <small>© <span id="y"></span> Thornmind</small>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ============================================================ SDK -->
-<section class="window" id="sdk">
-  <div class="titlebar"><h2>antem_libc &amp; libai</h2></div>
-  <div class="content">
-    <h3>The SDK</h3>
-    <ul>
-      <li><b>C runtime.</b> malloc and free, a standard printf family (every flag and conversion, floating point too), files, strings, signals, and Unix-style calls for terminal programs.</li>
-      <li><b>GUI toolkit.</b> Buttons, labels, text fields, text areas of any length with line numbers, check boxes, radio buttons, drop-down menus, lists, images, glass displays, rainbow progress bars, menus, child windows, dialogs and anchors for resizable layouts.</li>
-    </ul>
-    <hr class="sep">
-    <h3>libai: neural networks for apps</h3>
-    <ul>
-      <li><b>Feed-forward networks</b> of any depth, with linear, sigmoid, tanh, ReLU and leaky ReLU activations, trained by <b>backpropagation</b> with momentum.</li>
-      <li><b>NEAT</b>, which evolves the shape of a network as well as its weights: innovation numbers, new nodes and connections, crossover, <b>speciation</b> with fitness sharing, stagnation and elitism.</li>
-      <li><b>rtNEAT</b>, evolution in real time: no generations, the worst individual is replaced by a child while the others go on.</li>
-      <li>Networks and genomes are saved and loaded as text.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============================================================ APPS -->
-<section class="window" id="apps">
-  <div class="titlebar"><h2>Applications</h2></div>
-  <div class="content">
-    <div class="tiles">
-      <div class="tile"><div class="pill"><img src="img/icons/terminal.svg" alt=""></div><span class="slip">Terminal</span><p>A shell with pipes, redirection and job control, and 30 commands with their manual pages.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/ID3.svg" alt=""></div><span class="slip">ID3</span><p>A small IDE: edit, compile with tcc, run.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/files.svg" alt=""></div><span class="slip">Files</span><p>A file manager with icons, copy, cut, paste and links.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/settings.svg" alt=""></div><span class="slip">Settings</span><p>Screen, keyboard, appearance, dock, about.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/note.svg" alt=""></div><span class="slip">Note</span><p>A text editor for UTF-8 files.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/calculator.svg" alt=""></div><span class="slip">Calculator</span><p>Twelve digits on a glass display.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/images.svg" alt=""></div><span class="slip">Images</span><p>A viewer for SVG, JPEG and BMP.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/tanks.svg" alt=""></div><span class="slip">Tanks</span><p>Two tanks learn to fight with NEAT.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/TanksRT.svg" alt=""></div><span class="slip">TanksRT</span><p>Eight against eight, evolving in real time.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/Meadow.svg" alt=""></div><span class="slip">Meadow</span><p>Grazers and hunters learn to survive.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/Hello.svg" alt=""></div><span class="slip">Hello</span><p>A window that smiles.</p></div>
-      <div class="tile"><div class="pill"><img src="img/icons/install.svg" alt=""></div><span class="slip">Install</span><p>Puts the system on a hard disk.</p></div>
-    </div>
-    <p style="margin-top:6px">Also on board: <b>tcc</b>, the Tiny C Compiler, which builds programs and window apps on the system itself, the <b>Robot</b> chat, and a WAV <b>Player</b>.</p>
-  </div>
-</section>
-
-<!-- ============================================================ SCREENSHOTS -->
-<section class="window" id="gallery">
-  <div class="titlebar"><h2>Screenshots</h2></div>
-  <div class="content">
-    <div class="gallery">
-      <figure><a class="shot" href="#view-desktop"><img src="img/shots/desktop_small.jpg" alt="The desktop" loading="lazy"></a><figcaption>The desktop and the dock.</figcaption></figure>
-      <figure><a class="shot" href="#view-menu"><img src="img/shots/menu_small.jpg" alt="The Main menu" loading="lazy"></a><figcaption>The Main menu.</figcaption></figure>
-      <figure><a class="shot" href="#view-dock_menu"><img src="img/shots/dock_menu_small.jpg" alt="An icon's menu on the dock" loading="lazy"></a><figcaption>Moving an icon on the dock.</figcaption></figure>
-      <figure><a class="shot" href="#view-previews"><img src="img/shots/previews_small.jpg" alt="Images and its previews" loading="lazy"></a><figcaption>Several windows, previewed.</figcaption></figure>
-      <figure><a class="shot" href="#view-appearance"><img src="img/shots/appearance_small.jpg" alt="Settings, Appearance" loading="lazy"></a><figcaption>Choosing a wallpaper.</figcaption></figure>
-      <figure><a class="shot" href="#view-keyboard"><img src="img/shots/keyboard_small.jpg" alt="Settings, Keyboard" loading="lazy"></a><figcaption>The keyboard layout, live.</figcaption></figure>
-      <figure><a class="shot" href="#view-id3"><img src="img/shots/id3_small.jpg" alt="ID3 compiling a window app" loading="lazy"></a><figcaption>ID3 compiles and runs a window app.</figcaption></figure>
-      <figure><a class="shot" href="#view-terminal"><img src="img/shots/terminal_small.jpg" alt="The terminal and tcc" loading="lazy"></a><figcaption>tcc in the terminal.</figcaption></figure>
-      <figure><a class="shot" href="#view-install_ask"><img src="img/shots/install_ask_small.jpg" alt="The installer asks before erasing" loading="lazy"></a><figcaption>The installer asks first.</figcaption></figure>
-      <figure><a class="shot" href="#view-install_done"><img src="img/shots/install_done_small.jpg" alt="The installer, done" loading="lazy"></a><figcaption>Installed on the hard disk.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ GET STARTED -->
-<section class="window" id="start">
-  <div class="titlebar"><h2>Get Started</h2></div>
-  <div class="content">
-    <h3>QEMU</h3>
-    <p>Download <code>os.iso</code> from the <a href="https://github.com/511break-AS/III-Millennium-OS/releases/tag/v0.1_build_142">release v0.1 (build 142)</a> and run:</p>
-    <div class="terminal"><span class="prompt">$</span> qemu-system-i386 -cdrom os.iso -boot d -m 1G -smp 2 -device ac97 -netdev user,id=net0 -device rtl8139,netdev=net0</div>
-    <p>Two processors, audio, and the RTL8139 network card on QEMU's network, where the system is <code>10.0.2.15</code> and your computer is <code>10.0.2.2</code>.</p>
-
-    <h3>UTM (macOS)</h3>
-    <p>A new virtual machine with <b>Emulate</b>, <b>x86_64</b>, <b>Standard PC (Q35)</b>, 2 cores and at least 1 GB of RAM, with <code>os.iso</code> as its CD. In <b>Input</b> set <b>USB Support: Disabled</b>: the system drives PS/2 keyboards and mice. A <b>Serial</b> device shows the kernel's log.</p>
-
-    <h3>Real hardware</h3>
-    <p>Write <code>os.iso</code> to a USB stick and boot from it on a PC with a BIOS (or UEFI in legacy mode). The system runs from memory; the <b>Install</b> app can then put it on the hard disk, <b>erasing the whole disk</b>. It is developed on an Asus Eee PC 1015PEM.</p>
-
-    <h3>The AI assistant (optional)</h3>
-    <p>Install <a href="https://ollama.com">Ollama</a> on the same computer and download the model:</p>
-    <div class="terminal"><span class="prompt">$</span> ollama pull qwen3.5:2b</div>
-    <p>Then open the Robot app, drop a robot from the box onto its tray, and ask.</p>
-
-    <h3>Building from source</h3>
-    <p>With a cross compiler for <code>i686-elf</code> (gcc and binutils), <code>i686-elf-grub</code>, <code>xorriso</code>, <code>e2fsprogs</code> and <code>e2tools</code> installed, one line builds everything up to <code>os.iso</code>:</p>
-    <div class="terminal"><span class="prompt">$</span> make &amp;&amp; ./build_drivers.sh &amp;&amp; ./build_apps.sh &amp;&amp; ./build_tcc.sh &amp;&amp; ./make_disk.sh &amp;&amp; ./iso.sh</div>
-    <a class="osbtn download" href="https://github.com/511break-AS/III-Millennium-OS/releases/tag/v0.1_build_142">Download the ISO</a>
-    <a class="osbtn source" href="https://github.com/511break-AS/III-Millennium-OS">Source code</a>
-  </div>
-</section>
-
-<!-- ============================================================ AUTHOR -->
-<section class="window" id="author">
-  <div class="titlebar"><h2>The Author</h2></div>
-  <div class="content">
-    <p>Third-Millennium OS is created and developed by <b>Alberto Sanfelice</b>. His digital identity is tied to the number <b>511</b>, from which the executable extension <code>.edxi</code> comes: "e" for executable, "dxi" the Roman numeral 511.</p>
-    <p>Follow the code's development behind the scenes on the YouTube channel <a href="https://www.youtube.com/@511break">511break</a>.</p>
-    <hr class="sep">
-    <p style="font-size:12px;color:var(--ink-soft)">Released under the GNU General Public License v2.0; the Tiny C Compiler fork keeps its own license (GNU LGPL). Copyright &copy; 2026 Alberto Sanfelice (511break). An experimental project, provided "as is", without any warranty.</p>
-  </div>
-</section>
-
-<p class="footer">Third-Millennium OS &middot; <a href="#top">Back to the top</a></p>
-
-<!-- ============================================================ THE DOCK -->
-<nav class="dock" aria-label="Sections">
-  <a class="logo" href="#top" data-name="Third-Millennium OS"><img src="img/logo_crop.svg" alt="Top"></a>
-  <a href="#about" data-name="About"><img src="img/icons/images.svg" alt="About"></a>
-  <a href="#kernel" data-name="The Kernel"><img src="img/icons/terminal.svg" alt="Kernel"></a>
-  <a href="#desktop" data-name="The Desktop" class="wide"><img src="img/icons/files.svg" alt="Desktop"></a>
-  <a href="#sdk" data-name="SDK &amp; AI" class="wide"><img src="img/icons/ID3.svg" alt="SDK"></a>
-  <a href="#apps" data-name="Applications"><img src="img/icons/calculator.svg" alt="Apps"></a>
-  <a href="#gallery" data-name="Screenshots"><img src="img/icons/note.svg" alt="Screenshots"></a>
-  <a href="#start" data-name="Get Started"><img src="img/icons/install.svg" alt="Get started"></a>
-  <a href="#robots" data-name="The Robots" class="wide"><img src="img/icons/robots.svg" alt="Robots"></a>
-  <a href="#author" data-name="The Author" class="wide"><span class="clock"><img src="img/icons/clock_face.svg" alt=""><img src="img/icons/clock_hands.svg" alt=""><img src="img/icons/clock_glass.svg" alt="Author"></span></a>
-</nav>
-
-<!-- ============================================================ PICTURES OPENED LARGE -->
-<div class="lightbox" id="view-desktop"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/desktop.jpg" alt="The desktop"></div>
-<div class="lightbox" id="view-menu"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/menu.jpg" alt="The Main menu"></div>
-<div class="lightbox" id="view-dock_menu"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/dock_menu.jpg" alt="An icon's menu on the dock"></div>
-<div class="lightbox" id="view-previews"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/previews.jpg" alt="Images and its previews"></div>
-<div class="lightbox" id="view-appearance"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/appearance.jpg" alt="Settings, Appearance"></div>
-<div class="lightbox" id="view-keyboard"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/keyboard.jpg" alt="Settings, Keyboard"></div>
-<div class="lightbox" id="view-id3"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/id3.jpg" alt="ID3"></div>
-<div class="lightbox" id="view-terminal"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/terminal.jpg" alt="The terminal"></div>
-<div class="lightbox" id="view-install_ask"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/install_ask.jpg" alt="The installer asks"></div>
-<div class="lightbox" id="view-install_done"><a class="shut" href="#gallery" aria-label="Close"><span class="osbtn close">Close</span></a><img src="img/shots/install_done.jpg" alt="The installer, done"></div>
-
+  <script src="script.js?v=20261110"></script>
 </body>
 </html>
